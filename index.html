@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENTIS</title>
+
+<style>
+html{
+    scroll-behavior:smooth;
+}
+
+:root {
+    --bg: #080808;
+    --text: #F5F5F5;
+    --muted: #A5A5A5;
+    --line: #3A3020;
+    --gold: #D4AF37;
+    --gold-light: #F4D77D;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8, 8, 8, 0.88);
+    backdrop-filter: blur(10px);
+    padding: 0 6%;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--line);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.logo:hover {
+    color: var(--gold-light);
+}
+
+.logo-book {
+    width: 34px;
+    height: 26px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+}
+
+.logo:hover .logo-book {
+    transform: scale(1.08);
+    filter:
+        drop-shadow(0 0 4px rgba(212, 175, 55, 0.5))
+        drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+}
+
+.logo-page {
+    transition: stroke 0.3s ease;
+}
+
+.logo-page,
+.logo-spine,
+.logo-bottom {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: logo-draw 1.2s ease forwards;
+}
+
+.logo-spine {
+    stroke-width: 1.8;
+    animation-delay: 0.25s;
+}
+
+.logo-bottom {
+    opacity: 0.65;
+    animation-delay: 0.4s;
+}
+
+@keyframes logo-draw {
+    from {
+        stroke-dashoffset: 200;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.nav-s {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-s a {
+    position: relative;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.nav-s a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+} 
+
+.nav-s a:hover::after {
+    width: 100%;
+}
+
+.nav-s a:hover {
+    color: var(--gold-light);
+}
+
+.menu-button {
+    display: none;
+}
+
+.menu-button.active span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+}
+
+.menu-button.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-button.active span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 65px;
+    right: 0;
+    width: 100%;
+    height: calc(100vh - 65px);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    transform: translateX(100%);
+    transition: transform 0.5s ease;
+    z-index: 99;
+}
+
+body.menu-open .mobile-menu {
+    transform: translateX(0);
+}
+
+.mobile-menu a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 20px;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu a:hover {
+    color: var(--gold-light);
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    min-height: 100vh;
+}
+
+.hero-content {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 5;
+}
+
+.hero-label {
+    position: relative;
+    top: -35px;
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: text-reveal 0.8s ease forwards;
+    animation-delay: 2.8s;
+}
+
+.hero-content h1 {
+    position: relative;
+    top: 25px;
+    font-size: 52px;
+    line-height: 1;
+    margin: 0;
+    font-weight: 500;
+    opacity: 0;
+    animation: text-reveal 0.8s ease forwards;
+    animation-delay: 3.1s;
+}
+
+.gold-text {
+    background: linear-gradient(
+        90deg,
+        #D4AF37,
+        #F4D77D,
+        #D4AF37
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    position: relative;
+    top: 15px;
+    max-width: 500px;
+    margin: 25px auto 0;
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: text-reveal 0.8s ease forwards;
+    animation-delay: 3.4s;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: button-reveal 0.8s ease forwards;
+    animation-delay: 3.7s;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.hero-button:hover {
+    background: var(--gold);
+    color: var(--bg);
+    transform: translateY(-5px) scale(1.03);
+}
+
+@keyframes button-reveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes text-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book {
+    position: absolute;
+    width: 1000px;
+    height: 667px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    overflow: visible;
+    filter:
+        drop-shadow(0 0 8px rgba(212, 175, 55, 0.35))
+        drop-shadow(0 0 25px rgba(212, 175, 55, 0.18));
+    animation: book-appear 2.2s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.book-page {
+    fill: none;
+    stroke: url(#gold-gradient);
+    stroke-width: 2;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw-book 2s ease forwards;
+    animation-fill-mode: both;
+}
+
+.book-page-right {
+    animation-delay: 0.35s;
+}
+
+.book-detail {
+    fill: none;
+    stroke: url(#gold-gradient);
+    stroke-width: 1;
+    opacity: 0.5;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: draw-detail 1.2s ease forwards;
+    animation-delay: 1.7s;
+}
+
+.book-detail-right {
+    animation-delay: 2.0s;
+}
+
+.book-left {
+    transform: translateX(0);
+    transition: transform 1.2s ease-out;
+}
+
+.book-right {
+    transform: translateX(0);
+    transition: transform 1.4s ease-out;
+    transition-delay: 0.15s;
+}
+
+.book-left.open {
+    transform: translateX(-35px);
+}
+
+.book-right.open {
+    transform: translateX(35px);
+}
+
+.book-spine {
+    fill: none;
+    stroke: url(#gold-gradient);
+    stroke-width: 2;
+    opacity: 0;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: draw-spine 0.8s ease forwards;
+    animation-delay: 1.5s;
+}
+
+@keyframes draw-spine {
+    from {
+        opacity: 0;
+        stroke-dashoffset: 200;
+    }
+
+    to {
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes draw-book {
+    from {
+        stroke-dashoffset: 1000;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes book-appear {
+    from  {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes draw-detail {
+    from {
+        opacity: 0;
+        stroke-dashoffset: 300;
+    }
+
+    to {
+        opacity: 0.5;
+        stroke-dashoffset: 0;
+    }
+}
+
+/* EDUCATION */
+.education {
+    position: relative;
+    min-height: 100vh;
+    padding: 160px 10% 120px;
+    box-sizing: border-box;
+    background: var(--bg);
+}
+
+.section-label {
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    max-width: 800px;
+    margin: 0;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 400;
+}
+
+.education-description {
+    max-width: 650px;
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.div-s-model {
+    position: relative;
+    margin: 0;
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.blocks-model {
+    position: relative;
+    max-width: 300px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    transition: color 0.4s ease;
+}
+
+.education-models {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    margin-top: 100px;
+}
+
+.education-model {
+    position: relative;
+    min-height: 220px;
+    padding: 35px 30px;
+    box-sizing: border-box;
+    border: none;
+    background: var(--bg);
+    overflow: hidden;
+    transition:
+        transform 0.4s ease;
+}
+
+.education-model > * {
+    position: relative;
+    z-index: 2;
+}
+
+.education-model:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 175, 55, 0.35);
+    background: linear-gradient(
+        145deg,
+        rgba(212, 175, 55, 0.06),
+        rgba(255, 255, 255, 0)
+    );
+}
+
+.education-model:hover::before {
+    color: rgba(212, 175, 55, 0.09);
+    transform: translateY(-5px);
+}
+
+.education-model::before {
+    content: "01";
+    position: absolute;
+    right: 20px;
+    bottom: -25px;
+    font-size: 120px;
+    font-weight: 600;
+    color: rgba(212, 175, 55, 0.035);
+    line-height: 1;
+    z-index: 1;
+    transition:
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+.education-model::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--gold-light);
+    opacity: 0;
+    box-shadow:
+    0 0 2px rgba(212, 175, 55, 0.12);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.education-model:hover::after {
+    opacity: 1;
+}
+
+.education-model:hover .blocks-model {
+    color: #C5C5C5;
+}
+
+.education-model:nth-child(2)::before {
+    content: "02";
+}
+
+.education-model:nth-child(3)::before {
+    content: "03";
+}
+
+/* DIRECTIONS */
+.directions {
+    position: relative;
+    min-height: 100vh;
+    padding: 160px 10% 120px;
+    box-sizing: border-box;
+    background: var(--bg);
+}
+
+.directions-models {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 70px;
+}
+
+.directions-model {
+    position: relative;
+    min-height: 220px;
+    padding: 35px 35px;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    background: transparent;
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.directions-model:hover {
+    border-color: rgba(212, 175, 55, 0.45);
+    box-shadow: 0 3px 5px rgba(212, 175, 55, 0.08);
+    transform: translateY(-4px) scale(1.01);
+}
+
+.directions-model::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.directions-model:hover::before {
+    opacity: 1;
+}
+
+.mathematics::before {
+    background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='1' opacity='.18'%3E%3Cpath d='M40 70 Q100 20 160 70 T280 70'/%3E%3Cpath d='M320 230 L380 120 L440 230 Z'/%3E%3C/g%3E%3Cg fill='%23D4AF37' opacity='.18' font-family='Arial' font-size='22'%3E%3Ctext x='40' y='45'%3E∑ x²%3C/text%3E%3Ctext x='350' y='70'%3Eπ%3C/text%3E%3Ctext x='70' y='240'%3E√x%3C/text%3E%3Ctext x='250' y='160'%3Ex² + y² = r²%3C/text%3E%3Ctext x='390' y='260'%3EΔ%3C/text%3E%3C/g%3E%3C/svg%3E")
+    center / cover no-repeat;
+}
+
+.programming::before {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300'%3E%3Cg fill='%23D4AF37' opacity='.16' font-family='monospace'%3E%3Ctext font-size='25'%3E%26lt;%26gt;%3C/text%3E%3Ctext x='350' y='65' font-size='24'%3E%7B %7D%3C/text%3E%3Ctext x='50' y='135' font-size='18'%3Econst x = 10;%3C/text%3E%3Ctext x='250' y='190' font-size='18'%3Efunction()%3C/text%3E%3Ctext x='380' y='250' font-size='20'%3Eif()%3C/text%3E%3C/g%3E%3C/svg%3E")
+        center / 100% 100% no-repeat;
+}
+
+.science::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Cg fill='%23D4AF37' opacity='0.16' font-family='Arial'%3E%3Ctext x='280' y='60' font-size='24'%3EH2O%3C/text%3E%3Ctext x='430' y='110' font-size='20'%3ECO2%3C/text%3E%3Ctext x='170' y='175' font-size='20'%3EE%3Dmc2%3C/text%3E%3Ctext x='430' y='240' font-size='22'%3ELambda%3C/text%3E%3Ctext x='55' y='250' font-size='18'%3EF%3Dma%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.languages::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Cg fill='%23D4AF37' opacity='.15' font-family='Arial'%3E%3Ctext x='40' y='55' font-size='22'%3EHELLO%3C/text%3E%3Ctext x='390' y='55' font-size='22'%3E%26amp%3B%3C/text%3E%3Ctext x='70' y='135' font-size='24'%3EA B C%3C/text%3E%3Ctext x='350' y='135' font-size='21'%3EBONJOUR%3C/text%3E%3Ctext x='40' y='225' font-size='22'%3EHOLA%3C/text%3E%3Ctext x='245' y='235' font-size='22'%3EDeutsch%3C/text%3E%3Ctext x='440' y='235' font-size='22'%3EABC%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.directions-model > * {
+    position: relative;
+    z-index: 2;
+}
+
+.directions-model::after {
+    content: "→";
+    position: absolute;
+    color: var(--gold-light);
+    right: 25px;
+    bottom: 20px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opcity 0.3s ease, transform 0.3s ease;
+}
+
+.directions-model:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.interact {
+    position: relative;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.interact::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 2px;
+    margin: 12px auto 0;
+    background: linear-gradient(
+        90deg,
+        var(--gold),
+        var(--gold-light)
+    );
+    opacity: 0.7;
+}
+
+.interact-s {
+    position: relative;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.direction-icon {
+    position: relative;
+    font-size: 20px;
+    top: -15px;
+    left: -10px;
+    background: linear-gradient(
+        90deg,
+        #D4AF37,
+        #F4D77D,
+        #D4AF37
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* RESULTS */
+.results {
+    position: relative;
+    min-height: 60vh;
+    padding: 160px 10% 120px;
+}
+
+.progress-card {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    margin-top: 90px;
+}
+
+.progress-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    --progress: 0deg;
+    background:
+    conic-gradient(
+        var(--gold) 0deg var(--progress),
+        var(--line) var(--progress) 360deg
+    );
+    position: relative;
+    box-shadow:
+    0 0 20px rgba(212, 175, 55, 0.08);
+}
+
+.progress-circle::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.progress-circle span {
+    position: relative;
+    z-index: 2;
+    font-size: 42px;
+    color: var(--text);
+}
+
+.progress-circle small {
+    position: relative;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-info h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.level-badge {
+    position: relative;
+    display: inline-block;
+    border: 1px solid var(--gold-light);
+    border-radius: 50px;
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    padding: 10px 37px 10px;
+    text-align: center;
+    background: rgba(212, 175, 55, 0.03);
+}
+
+.progress-subjects {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.subject-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: none;
+    padding: 0;
+    border: none;
+}
+
+.subject-progress {
+    position: relative;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    background: transparent;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.subject-top span:first-child {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.subject-top span:last-child {
+    color: var(--gold-light);
+    font-size: 13px;
+}
+
+.subject-bar {
+    width: 100%;
+    height: 2px;
+    margin-top: 14px;
+    background: var(--line);
+}
+
+.subject-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--gold),
+        var(--gold-light)
+    );
+}
+
+.subject-progress:hover {
+    transform: translateX(6px);
+    border-color: rgba(212, 175, 55, 0.35);
+    box-shadow:
+        0 8px 25px rgba(212, 175, 55, 0.06);
+}
+
+/* ОТЗЫВЫ */
+.reviews {
+    position: relative;
+    min-height: 70vh;
+    padding: 160px 10% 120px;
+}
+
+.reviews-wrapper {
+    position: relative;
+    margin-top: 70px;
+}
+
+.reviews-quote-mark {
+    position: absolute;
+    top: -30px;
+    left: 20px;
+    font-family: Georgia, serif;
+    font-size: 160px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.08;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+.reviews-card {
+    display: none;
+    position: relative;
+    z-index: 1;
+    padding: 56px 70px;
+    border: 1px solid var(--line);
+    background: radial-gradient(circle at 30% 20%, #0f0d08 0%, var(--bg) 70%);
+    box-sizing: border-box;
+    border-radius: 4px;
+    box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.reviews-card.active {
+    display: block;
+    animation: reviewFadeIn 0.5s ease forwards;
+}
+
+.reviews-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.08);
+}
+
+@keyframes reviewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reviews-card-text {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 700px;
+    margin: 0 0 36px;
+}
+
+.reviews-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.reviews-avatar {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: rgba(212, 175, 55, 0.08);
+    color: var(--gold-light);
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reviews-author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reviews-author-name {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.reviews-author-meta {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.dot-sep {
+    margin: 0 6px;
+    color: var(--gold);
+    opacity: 0.6;
+}
+
+.reviews-navigation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.reviews-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.reviews-arrow:hover {
+    background: var(--gold);
+    color: #0a0a0a;
+    transform: scale(1.06);
+}
+
+.reviews-arrow:active {
+    transform: scale(0.95);
+}
+
+.reviews-arrow:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+}
+
+.reviews-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reviews-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reviews-dot.active {
+    background: var(--gold);
+    opacity: 1;
+    width: 20px;
+    border-radius: 4px;
+}
+
+.reviews-counter {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+/*CTA*/
+.cta {
+    position: relative;
+    overflow: hidden;
+    padding: 180px 10% 160px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    isolation: isolate;
+}
+
+.cta-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 900px;
+    height: 900px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 65%);
+    pointer-events: none;
+    z-index: -2;
+    animation: ctaPulse 6s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+    0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.cta-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, #000 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 75%);
+}
+
+.cta .section-label,
+.cta .section-title,
+.cta .education-description {
+    position: relative;
+    z-index: 1;
+}
+
+.cta .section-title {
+    max-width: 760px;
+}
+
+.cta .education-description {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 44px;
+    padding: 18px 40px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: #0a0a0a;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+}
+
+.cta-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(212, 175, 55, 0.35);
+}
+
+.cta-button:hover::before {
+    left: 130%;
+}
+
+.cta-button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.cta-button-arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover .cta-button-arrow {
+    transform: translateX(5px);
+}
+
+.cta-stats {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-top: 72px;
+}
+
+.cta-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.cta-stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+}
+
+.cta-stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-stat-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--line);
+}
+
+/*FOOTER*/
+.footer {
+    position: relative;
+    padding: 90px 10% 40px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 55, 0.03) 100%);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 60px;
+}
+
+.footer-brand {
+    max-width: 320px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--text);
+}
+
+.footer-tagline {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.footer-nav {
+    display: flex;
+    gap: 64px;
+    flex-wrap: wrap;
+}
+
+.footer-nav-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-nav-title {
+    font-size: 13px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 4px;
+}
+
+.footer-nav-col a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+    width: fit-content;
+}
+
+.footer-nav-col a:hover {
+    color: var(--gold-light);
+    transform: translateX(3px);
+}
+
+.footer-divider {
+    margin: 56px 0 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-text {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+}
+
+.footer-text-two {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.footer-to-top {
+    position: absolute;
+    right: 10%;
+    top: -26px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--bg);
+    color: var(--gold-light);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-to-top:hover {
+    background: var(--gold);
+    color: #0a0a0a;
+    transform: translateY(-4px);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+/* Hero mobile */
+    .book {
+        width: 90vw;
+        height: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        max-width: 90%;
+        font-size: 14px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+    }
+
+/* Header mobile */
+    header {
+    height: 65px;
+    padding: 0 5%;
+    }
+
+    .nav-s {
+        display: none;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    }
+
+    .menu-button span {
+    width: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: 0.3s ease;
+    }
+
+    /* Education mobile */
+    .education {
+    padding: 120px 6% 80px;
+    }
+
+    .section-title {
+        font-size: 38px;
+    }
+
+    .education-models {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 60px;
+    }
+
+    .education-model {
+        min-height: 190px;
+    }
+
+    /* Direction mobile */
+    .directions {
+        padding: 120px 6% 80px;
+    }
+
+    .directions-models {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 60px;
+    }
+
+    .directions-model {
+        min-height: 190px;
+    }
+
+    /* Results mobile */
+    .progress-card {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .progress-subjects {
+        width: 100%;
+    }
+
+    /* Отзывы Mobile */
+    .reviews {
+        padding: 100px 6% 80px;
+    }
+
+    .reviews-card {
+        padding: 32px 24px;
+    }
+
+    .reviews-card-text {
+        font-size: 19px;
+    }
+
+    .reviews-quote-mark {
+        font-size: 100px;
+        top: -18px;
+        left: 8px;
+    }
+
+    /* CTA Mobile */
+    .cta {
+        padding: 120px 6% 100px;
+    }
+
+    .cta-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .cta-stat-number {
+        font-size: 28px;
+    }
+
+    /* Footer Mobile */
+    .footer {
+        padding: 70px 6% 32px;
+    }
+
+    .footer-top {
+        gap: 36px;
+    }
+
+    .footer-nav {
+        gap: 36px;
+    }
+
+    .footer-to-top {
+        right: 6%;
+    }
+}
+</style>
+</head>
+
+
+<body>
+<!-- HEADER -->
+<header>
+    <a href="#home" class="logo">
+        <svg class="logo-book" viewBox="0 0 70 50">
+            <!-- Левая страница -->
+            <path class="logo-page"
+                d="M35 11
+                C27 7, 17 7, 6 12
+                L6 39
+                C17 35, 27 35, 35 40
+                Z" />
+
+            <!-- Правая страница -->
+            <path class="logo-page"
+                d="M35 11
+                C43 7, 53 7, 64 12
+                L64 39
+                C53 35, 43 35, 35 40
+                Z" />
+
+            <!-- Центральный корешок -->
+            <path class="logo-spine"
+                d="M35 11
+                C34 20, 34 30, 35 40" />
+
+            <!-- Нижняя линия -->
+            <path class="logo-bottom"
+                d="M6 39
+                C17 35, 27 35, 35 40
+                C43 35, 53 35, 64 39" />
+        </svg>
+
+        <span>MENTIS</span>
+    </a>
+
+    <nav class="nav-s">
+        <a href="#education">Обучение</a>
+        <a href="#directions">Направления</a>
+        <a href="#reviews">Отзывы</a>
+    </nav>
+
+    <button class="menu-button">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<div class="mobile-menu">
+    <a href="#education">Обучение</a>
+    <a href="#directions">Направления</a>
+    <a href="#reviews">Отзывы</a>
+</div>
+
+<main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <svg class="book" viewBox="0 0 600 400">
+            <defs>
+                <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8A6A20"/>
+                    <stop offset="30%" stop-color="#D4AF37"/>
+                    <stop offset="55%" stop-color="#F4D77D"/>
+                    <stop offset="75%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#8A6A20"/>
+                </linearGradient>
+            </defs>
+
+            <g class="book-left">
+                <path class="book-page" d="M 300 120 Q 220 130 100 100 L 100 300 Q 220 330 300 300" />
+                <path class="book-detail" d="M 285 145 Q 205 150 125 125" />
+            </g>
+
+            <g class="book-right">
+                <path class="book-page book-page-right" d="M 300 120 Q 380 130 500 100 L 500 300 Q 380 330 300 300"/>
+                <path class="book-detail book-detail-right" d="M 315 145 Q 395 150 475 125" />
+            </g>
+
+            <path class="book-spine" d="M 300 120 L 300 300" />
+
+        </svg>
+
+        <div class="hero-content">
+            <p class="hero-label">EDUCATION PROJECT</p>
+
+            <h1>
+                Знания открывают<br>
+                <span class="gold-text">новые возможности</span>
+            </h1>
+
+            <p class="hero-description">
+                Образование, которое помогает мыслить глубже, развиваться быстрее и создавать больше.
+            </p>
+
+            <a href="#education" class="hero-button">
+                Начать обучение
+            </a>
+        </div>
+    </section>
+
+    <!-- Обучение -->
+    <section class="education" id="education">
+        <div class="section-label reveal">
+            ОБУЧЕНИЕ
+        </div>
+
+        <h2 class="section-title reveal">
+            Не просто учись. Понимай.
+        </h2>
+
+        <p class="education-description">
+            Мы превращаем сложные темы в понятные знания, которые можно применять на практике. Изучай новое в своём темпе, разбирайся в сложном и постепенно двигайся к результату.
+        </p>
+
+        <div class="education-models">
+            <div class="education-model">
+                <h3 class="div-s-model">01 — Понимай</h3>
+
+                <p class="blocks-model">
+                    Разбирайся в принципах, а не учи информацию механически.
+                </p>
+            </div>
+
+            <div class="education-model">
+                <h3 class="div-s-model">02 — Практикуйся</h3>
+
+                <p class="blocks-model">
+                    Закрепляй знания через задачи, упражнения и реальные примеры.
+                </p>
+            </div>
+
+            <div class="education-model">
+                <h3 class="div-s-model">03 — Развивайся</h3>
+
+                <p class="blocks-model">
+                    Отслеживай свой прогресс и переходи к новым уровням.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Направления -->
+    <section class="directions" id="directions">
+        <div class="section-label reveal">
+            НАПРАВЛЕНИЯ
+        </div>
+
+        <h2 class="section-title reveal">
+            Выбери, куда двигаться дальше
+        </h2>
+
+        <p class="education-description">
+            Изучай то, что действительно интересно. Собери собственный маршрут обучения и двигайся к цели шаг за шагом.
+        </p>
+        
+        <div class="directions-models">
+            <div class="directions-model mathematics">
+                <div class="direction-icon">∑</div>
+                <h3 class="interact">
+                    Математика
+                </h3>           
+                <p class="interact-s">
+                    От первых формул до сложных задач.
+                </p>
+            </div>
+
+            <div class="directions-model programming">
+                <div class="direction-icon">&lt;/&gt;</div>
+                <h3 class="interact">
+                    Программирование
+                </h3>
+                <p class="interact-s">
+                    Создавай сайты, приложения и собственные проекты.
+                </p>
+            </div>
+
+            <div class="directions-model science">
+                <div class="direction-icon">⚛</div>
+                <h3 class="interact">
+                    Естественные науки
+                </h3>
+                <p class="interact-s">
+                    Понимай, как устроен мир вокруг тебя.
+                </p>
+            </div>
+
+            <div class="directions-model languages">
+                <div class="direction-icon">◎</div>
+                <h3 class="interact">
+                    Иностранные языки
+                </h3>
+                <p class="interact-s">
+                    Учись говорить, понимать и использовать язык на практике.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Результаты -->
+    <section class="results" id="results">
+        <div class="section-label reveal">
+            РЕЗУЛЬТАТ
+        </div>
+
+        <h2 class="section-title reveal">
+            Видеть свой прогресс — значит понимать, куда ты движешься
+        </h2>
+
+        <p class="education-description">
+            Обучение не заканчивается после пройденного урока. Ты видишь свой прогресс, понимаешь, что уже освоил, и знаешь, над чем работать дальше.
+        </p>
+
+        <div class="progress-card">
+
+            <div class="progress-circle">
+                <span>78%</span>
+                <small>из 100%</small>
+            </div>
+
+            <div class="progress-info">
+                <h3>Твой прогресс</h3>
+                <p class="level-badge">Продвинутый</p>
+            </div>
+
+            <div class="progress-subjects">
+
+                <div class="subject-progress">
+                    <div class="subject-top">
+                        <span>Математика</span>
+                        <span>82%</span>
+                    </div>
+
+                    <div class="subject-bar">
+                        <div class="subject-fill" style="width: 82%;"></div>
+                    </div>
+                </div>
+
+                <div class="subject-progress">
+                    <div class="subject-top">
+                        <span>Программирование</span>
+                        <span>91%</span>
+                    </div>
+
+                    <div class="subject-bar">
+                        <div class="subject-fill" style="width: 91%;"></div>
+                    </div>
+                </div>
+
+                <div class="subject-progress">
+                    <div class="subject-top">
+                        <span>Английский</span>
+                        <span>65%</span>
+                    </div>
+
+                    <div class="subject-bar">
+                        <div class="subject-fill" style="width: 65%;"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>        
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews" id="reviews">
+        <div class="section-label reveal">
+            ИСТОРИИ УЧЕНИКОВ
+        </div>
+
+        <h2 class="section-title reveal">
+            Когда знания начинают работать
+        </h2>
+
+        <p class="education-description">
+            Каждый приходит со своей целью. Кто-то хочет разобраться в сложной теме, кто-то — подготовиться к важному экзамену, а кто-то просто хочет открыть для себя что-то новое.
+        </p>
+
+        <div class="reviews-wrapper" aria-live="polite">
+            <span class="reviews-quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="reviews-card active">
+                <p class="reviews-card-text">
+                    Раньше я просто запоминал формулы,
+                    но не понимал, зачем они нужны.
+                    <br>
+                    Теперь я действительно понимаю,
+                    как решать задачи.
+                </p>
+
+                <div class="reviews-author">
+                    <div class="reviews-avatar" aria-hidden="true">А</div>
+                    <div class="reviews-author-info">
+                        <p class="reviews-author-name">Алексей</p>
+                        <p class="reviews-author-meta">10 класс <span class="dot-sep">·</span> Математика</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-card">
+                <p class="reviews-card-text">
+                    Мне всегда казалось, что сложные темы просто не для меня.
+                    <br>
+                    Здесь я наконец смогла разобраться в них шаг за шагом и перестала бояться ошибок.
+                </p>
+
+                <div class="reviews-author">
+                    <div class="reviews-avatar" aria-hidden="true">М</div>
+                    <div class="reviews-author-info">
+                        <p class="reviews-author-name">Мария</p>
+                        <p class="reviews-author-meta">9 класс <span class="dot-sep">·</span> Естественные науки</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-card">
+                <p class="reviews-card-text">
+                    Больше всего понравилось, что я сам вижу свой прогресс.
+                    <br>
+                    То, что раньше казалось сложным, постепенно становится обычной задачей.
+                </p>
+
+                <div class="reviews-author">
+                    <div class="reviews-avatar" aria-hidden="true">Д</div>
+                    <div class="reviews-author-info">
+                        <p class="reviews-author-name">Даниил</p>
+                        <p class="reviews-author-meta">11 класс <span class="dot-sep">·</span> Программирование</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-navigation">
+            <button class="reviews-arrow reviews-prev" aria-label="Предыдущий отзыв" type="button">←</button>
+
+            <div class="reviews-dots" role="tablist" aria-label="Переключение отзывов">
+                <span class="reviews-dot active" role="tab" aria-selected="true"></span>
+                <span class="reviews-dot" role="tab" aria-selected="false"></span>
+                <span class="reviews-dot" role="tab" aria-selected="false"></span>
+            </div>
+
+            <span class="reviews-counter">01 / 03</span>
+
+            <button class="reviews-arrow reviews-next" aria-label="Следующий отзыв" type="button">→</button>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <div class="cta-grid" aria-hidden="true"></div>
+
+        <div class="section-label reveal">
+            CTA
+        </div>
+
+        <h2 class="section-title reveal">
+            Готов открыть следующую страницу?
+        </h2>
+
+        <p class="education-description">
+            Начни обучение и сделай первый шаг навстречу новым знаниям.
+        </p>
+
+        <a class="cta-button" href="#education">
+            <span class="cta-button-text">Пройти обучение</span>
+            <span class="cta-button-arrow">→</span>
+        </a>
+
+        <div class="cta-stats">
+            <div class="cta-stat">
+                <span class="cta-stat-number" data-count="500">0</span>
+                <span class="cta-stat-label">учеников</span>
+            </div>
+            <div class="cta-stat-divider"></div>
+            <div class="cta-stat">
+                <span class="cta-stat-number" data-count="24">0</span>
+                <span class="cta-stat-label">курса</span>
+            </div>
+            <div class="cta-stat-divider"></div>
+            <div class="cta-stat">
+                <span class="cta-stat-number" data-count="98">0</span>
+                <span class="cta-stat-label">% довольны</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <span class="footer-logo-text">MENTIS</span>
+            </div>
+            <p class="footer-tagline">
+                Знания, которые начинают работать.
+            </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация по сайту">
+            <div class="footer-nav-col">
+                <p class="footer-nav-title">Навигация</p>
+                <a href="#education">Обучение</a>
+                <a href="#directions">Направления</a>
+                <a href="#reviews">Отзывы</a>
+            </div>
+
+            <div class="footer-nav-col">
+                <p class="footer-nav-title">Проект</p>
+                <a href="#">О платформе</a>
+                <a href="#">Контакты</a>
+                <a href="https://ilia2009serbakov-sudo.github.io/ilya.github.io/">Портфолио автора</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+        <p class="footer-text">
+            © 2026 MENTIS. Все права защищены.
+        </p>
+
+        <p class="footer-text-two">
+            Демонстрационный проект для портфолио. Все данные на сайте вымышлены.
+        </p>
+    </div>
+
+    <button class="footer-to-top" id="toTop" aria-label="Наверх страницы" type="button">↑</button>
+</footer>
+
+<script>
+const menuButton = document.querySelector('.menu-button');
+
+menuButton.addEventListener('click', function() {
+    menuButton.classList.toggle('active');
+    document.body.classList.toggle('menu-open');
+});
+
+const mobileLinks = document.querySelectorAll('.mobile-menu a');
+
+mobileLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+        menuButton.classList.remove('active');
+        document.body.classList.remove('menu-open');
+    });
+});
+
+const progressCircle = document.querySelector('.progress-circle');
+const progressText = progressCircle.querySelector('span');
+const resultsSection = document.querySelector('.results');
+
+let currentProgress = 0;
+
+function animateProgress() {
+    currentProgress += 1;
+
+    progressCircle.style.setProperty(
+        '--progress',
+        currentProgress + 'deg'
+    );
+
+    progressText.textContent = Math.round(currentProgress / 360 * 100) + '%';
+
+    if (currentProgress < 281) {
+        requestAnimationFrame(animateProgress);
+    }
+}
+
+const observer = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting) {
+        animateProgress();
+    }
+});
+
+observer.observe(resultsSection);
+
+(function () {
+    const cards = document.querySelectorAll('.reviews-card');
+    const dots = document.querySelectorAll('.reviews-dot');
+    const counter = document.querySelector('.reviews-counter');
+    const prevBtn = document.querySelector('.reviews-prev');
+    const nextBtn = document.querySelector('.reviews-next');
+    let current = 0;
+
+    function pad(n) {
+        return String(n).padStart(2, '0');
+    }
+
+    function showCard(index) {
+        if (!cards.length) return;
+
+        cards[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        dots[current].setAttribute('aria-selected', 'false');
+
+        current = (index + cards.length) % cards.length;
+
+        cards[current].classList.add('active');
+        dots[current].classList.add('active');
+        dots[current].setAttribute('aria-selected', 'true');
+
+        counter.textContent = `${pad(current + 1)} / ${pad(cards.length)}`;
+    }
+
+    prevBtn.addEventListener('click', () => showCard(current - 1));
+    nextBtn.addEventListener('click', () => showCard(current + 1));
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => showCard(i));
+    });
+})();
+
+(function () {
+    const statNumbers = document.querySelectorAll('.cta-stat-number');
+
+    function animateCount(el) {
+        const target = parseInt(el.dataset.count, 10);
+        const duration = 1400;
+        const start = performance.now();
+
+        function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target);
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                el.textContent = target;
+            }
+        }
+
+        requestAnimationFrame(tick);
+    }
+
+    if (statNumbers.length) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach((el) => observer.observe(el));
+    }
+
+    const toTopBtn = document.getElementById('toTop');
+    if (toTopBtn) {
+        toTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+})();
+</script>
+</body>
+</html>
